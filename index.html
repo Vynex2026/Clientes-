@@ -445,6 +445,16 @@ document.getElementById('realUserForm').addEventListener('submit',async e=>{e.pr
 
 const baseGo=go;go=function(page){if(page==='admin'&&(!demoSession||demoSession.role!=='Administrador')){alert('Área disponível somente no perfil Administrador da demonstração.');return}baseGo(page);if(page==='admin'){refreshAdminUsers();renderAudit()}};
 
+// Navegação administrativa resiliente: garante a abertura do painel pelo menu lateral.
+document.getElementById('adminTab')?.addEventListener('click',function(e){
+ e.preventDefault();e.stopImmediatePropagation();
+ if(!demoSession||demoSession.role!=='Administrador'){alert('Área disponível somente para Administradores.');return}
+ document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
+ document.getElementById('admin').classList.remove('hidden');
+ document.querySelectorAll('#nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page==='admin'));
+ refreshAdminUsers();renderAudit();
+},true);
+
 const AGENDA_KEY='ci_agenda_events_v1';
 function agendaEvents(){return JSON.parse(localStorage.getItem(AGENDA_KEY)||'[]')}
 function saveAgendaEvents(items){localStorage.setItem(AGENDA_KEY,JSON.stringify(items));window.CIData?.sync().catch(e=>console.error('Falha ao sincronizar agenda:',e))}
