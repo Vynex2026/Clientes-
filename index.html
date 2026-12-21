@@ -170,4 +170,4 @@ function toggleDemoUser(id){const u=demoUsers.find(x=>x.id===id);if(!u)return;if
 document.getElementById('demoUserForm').addEventListener('submit',e=>{e.preventDefault();if(demoUsers.some(u=>u.email.toLowerCase()===newUserEmail.value.trim().toLowerCase())){alert('Este e-mail já está cadastrado.');return}demoUsers.push({id:Date.now(),name:newUserName.value.trim(),email:newUserEmail.value.trim(),role:newUserRole.value,blocked:false});saveDemoUsers();recordAudit('Usuário cadastrado',newUserName.value.trim()+' ('+newUserEmail.value.trim()+')');e.target.reset();renderDemoUsers()});
 const baseGo=go;go=function(page){if(page==='admin'&&(!demoSession||demoSession.role!=='Administrador')){alert('Área disponível somente no perfil Administrador da demonstração.');return}baseGo(page);if(page==='admin'){renderDemoUsers();renderAudit()}};
 saveDemoUsers();applyDemoSession();render();
-</script></body></html>
+</script><script src="./workspace.js?v=20261220-1" defer></script></body></html>
