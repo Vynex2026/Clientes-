@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827">
+<meta name="theme-color" content="#05050A">
 <title>Central de Implantações</title>
 <style>
 :root{--nav:#101827;--blue:#4263eb;--bg:#f3f5f9;--ink:#182235;--muted:#748098;--line:#e3e8f0;--white:#fff}
@@ -116,6 +116,51 @@ input,select,textarea{width:100%;border:1px solid var(--line);border-radius:9px;
 .agenda-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:16px}.agenda-calendar-weekday{text-align:center;font-size:12px;font-weight:700;color:var(--muted);padding:7px 0}.agenda-day{min-height:82px;border:1px solid var(--line);border-radius:10px;padding:6px;background:#fff;min-width:0;text-align:left;color:var(--text)}.agenda-day.outside{opacity:.4;background:#f7f8fb}.agenda-day.today{border:2px solid var(--blue)}.agenda-day.selected{background:#eef3ff;border-color:var(--blue)}.agenda-day-number{font-weight:750;font-size:13px}.agenda-day-events{display:block;margin-top:4px;font-size:10px;line-height:1.25;overflow-wrap:anywhere;color:var(--blue)}.agenda-day-count{display:inline-block;margin-top:3px;font-size:10px;color:var(--muted)}.agenda-day-deadline{display:block;margin-top:3px;font-size:10px;line-height:1.2;overflow-wrap:anywhere;color:#b7791f;font-weight:700}@media(max-width:600px){.agenda-calendar-grid{gap:3px}.agenda-day{min-height:66px;padding:4px;border-radius:7px}.agenda-day-events{font-size:9px}.agenda-calendar-weekday{font-size:10px}}
 
 #nav button[data-page="agenda"]{font-weight:750;border:1px solid var(--blue);background:#eef3ff;color:var(--blue)}
+
+/* ===== Tema glassmorphism futurista — camada visual, sem alterar lógica ===== */
+:root{color-scheme:dark;--nav:rgba(10,10,18,.78);--blue:#818cf8;--bg:#05050a;--ink:#f4f4f8;--muted:#a1a1aa;--line:rgba(255,255,255,.12);--white:rgba(255,255,255,.045);--text:#f4f4f8;--glass:rgba(255,255,255,.045)}
+html{background:#05050a;scroll-behavior:smooth}
+body{min-height:100vh;background:radial-gradient(ellipse at 12% 8%,rgba(79,70,229,.22),transparent 34%),radial-gradient(ellipse at 88% 18%,rgba(6,182,212,.15),transparent 31%),radial-gradient(ellipse at 55% 88%,rgba(139,92,246,.14),transparent 36%),#05050a;color:var(--ink);font-family:Inter,"Plus Jakarta Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.012em}
+body:before,body:after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(90px);opacity:.45}
+body:before{width:330px;height:330px;top:12%;left:-170px;background:#4f46e5}body:after{width:360px;height:360px;right:-180px;bottom:8%;background:#0891b2}
+header{position:sticky;top:0;z-index:80;padding:15px max(18px,calc((100% - 1240px)/2));background:rgba(7,7,13,.68);border-bottom:1px solid rgba(255,255,255,.09);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);box-shadow:0 12px 40px rgba(0,0,0,.18)}
+header strong{font-size:18px;letter-spacing:-.04em;color:#fff}header small{color:#a1a1aa}main{max-width:1280px;padding:28px 20px 110px}
+.notice,.login-warning{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.24);color:#fcd99a;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+nav{gap:9px;padding:7px;margin:0 0 22px;border:1px solid rgba(255,255,255,.08);border-radius:18px;background:rgba(255,255,255,.025);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+nav button{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.075);color:#a1a1aa;border-radius:12px;padding:11px 16px;transition:all .22s ease}
+nav button:hover{color:#fff;background:rgba(255,255,255,.08);border-color:rgba(129,140,248,.45);box-shadow:0 0 22px rgba(99,102,241,.12)}
+nav button.active{background:linear-gradient(120deg,rgba(99,102,241,.28),rgba(6,182,212,.16));color:#fff;border-color:rgba(129,140,248,.55);box-shadow:inset 0 1px rgba(255,255,255,.14),0 0 24px rgba(99,102,241,.14)}
+.card,.panel,.login-box{background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.105);border-top-color:rgba(255,255,255,.2);border-radius:20px;box-shadow:0 18px 55px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.045);backdrop-filter:blur(18px) saturate(135%);-webkit-backdrop-filter:blur(18px) saturate(135%);transition:border-color .22s ease,box-shadow .22s ease,transform .22s ease}
+.card:hover,.panel:hover{border-color:rgba(129,140,248,.25);box-shadow:0 20px 60px rgba(0,0,0,.27),0 0 28px rgba(99,102,241,.07),inset 0 1px rgba(255,255,255,.08)}
+.card span,.muted,label{color:#a1a1aa}.card b{color:#fff}.panel h2,.detail-section h3{color:#f4f4f8;letter-spacing:-.035em}
+.primary{background:linear-gradient(115deg,#6366f1,#4f46e5 52%,#0891b2);color:white;border:1px solid rgba(255,255,255,.18);border-radius:12px;box-shadow:0 8px 24px rgba(79,70,229,.25),inset 0 1px rgba(255,255,255,.22);transition:transform .2s,filter .2s,box-shadow .2s}
+.primary:hover{filter:brightness(1.12);transform:translateY(-1px);box-shadow:0 12px 30px rgba(79,70,229,.34)}
+.secondary{background:rgba(255,255,255,.045);color:#e4e4e7;border:1px solid rgba(255,255,255,.12);border-radius:12px;transition:all .2s}
+.secondary:hover{background:rgba(255,255,255,.09);border-color:rgba(103,232,249,.32);color:#fff}
+input,select,textarea{background:rgba(5,5,12,.56);color:#f4f4f8;border:1px solid rgba(255,255,255,.13);border-radius:12px;outline:none;transition:border-color .2s,box-shadow .2s}
+input::placeholder,textarea::placeholder{color:#71717a}input:focus,select:focus,textarea:focus{border-color:rgba(129,140,248,.8);box-shadow:0 0 0 3px rgba(99,102,241,.13)}select option{background:#15151f;color:#f4f4f8}
+.item,.detail-section,.admin-user{border-color:rgba(255,255,255,.1)}.tag{background:rgba(99,102,241,.16);color:#c7d2fe;border:1px solid rgba(129,140,248,.2)}.empty{color:#a1a1aa}
+.login-screen{background:radial-gradient(ellipse at 18% 18%,rgba(79,70,229,.28),transparent 38%),radial-gradient(ellipse at 82% 78%,rgba(8,145,178,.2),transparent 38%),rgba(5,5,10,.96);backdrop-filter:blur(18px)}
+.login-box{width:min(460px,100%);padding:30px}.login-box h1{font-size:28px;letter-spacing:-.05em;color:#fff}.login-box p{color:#a1a1aa;line-height:1.6}.remember-email{color:#a1a1aa}.remember-email input{accent-color:#818cf8}
+.assignee-choices,.comment-media-group,.priority-editor{background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.12)}.assignee-option{color:#e4e4e7}
+.comment{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08)}.comment-media-group{background:rgba(255,255,255,.025);border-color:rgba(255,255,255,.1)}
+#kcCompletionChecklist .assignee-option{background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.1)}
+.agenda-event{background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.11)}
+.agenda-calendar-grid .agenda-calendar-weekday{color:#a1a1aa}.agenda-day{background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.11);color:#f4f4f8;border-radius:12px;transition:all .18s}
+.agenda-day:hover{background:rgba(99,102,241,.12);border-color:rgba(129,140,248,.55);box-shadow:0 0 18px rgba(99,102,241,.1)}.agenda-day.outside{background:rgba(255,255,255,.012);color:#71717a}.agenda-day.today{border:2px solid #818cf8;box-shadow:0 0 20px rgba(99,102,241,.16)}.agenda-day.selected{background:rgba(99,102,241,.2);border-color:#818cf8}.agenda-day-events{color:#67e8f9}.agenda-day-deadline{color:#fbbf24}
+#nav button[data-page="agenda"]{background:rgba(99,102,241,.14);color:#c7d2fe;border-color:rgba(129,140,248,.38)}
+.kanban-board-shell{background:linear-gradient(130deg,rgba(79,70,229,.2),rgba(8,145,178,.12)),rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.1);border-radius:18px;backdrop-filter:blur(16px)}
+#kanbanBoard>.lane{background:rgba(17,17,27,.84)!important;border:1px solid rgba(255,255,255,.11)!important;border-top-color:rgba(255,255,255,.18)!important;border-radius:14px!important;box-shadow:inset 0 1px rgba(255,255,255,.04)}
+#kanbanBoard .lane-head{background:rgba(17,17,27,.96)!important}#kanbanBoard .lane-head h3{color:#f4f4f8!important}#kanbanBoard .lane-count{background:rgba(129,140,248,.15)!important;color:#c7d2fe!important}
+#kanbanBoard .kanban-card{background:rgba(255,255,255,.055)!important;border:1px solid rgba(255,255,255,.1)!important;border-top-color:rgba(255,255,255,.16)!important;border-radius:11px!important;box-shadow:0 8px 22px rgba(0,0,0,.16)!important}
+#kanbanBoard .kanban-card:hover{border-color:rgba(103,232,249,.35)!important;box-shadow:0 8px 26px rgba(6,182,212,.1)!important}
+#kanbanBoard .kanban-card strong,#kanbanBoard .card-client-name{color:#f4f4f8!important}
+#kanbanBoard .kanban-card .muted,#kanbanBoard .kanban-meta,#kanbanBoard .card-field-label,#kanbanBoard .card-responsible-name{color:#a1a1aa!important}
+#kanbanBoard .card-responsible-row{border-color:rgba(255,255,255,.1)!important}#kanbanBoard .lane-add{color:#a1a1aa!important}#kanbanBoard .lane-add:hover{background:rgba(255,255,255,.08)!important;color:#fff!important}
+.card-tag{background:rgba(99,102,241,.17);color:#c7d2fe}#kanbanBoard .lane-count{border:1px solid rgba(129,140,248,.14)}
+button:focus-visible,a:focus-visible{outline:2px solid #67e8f9;outline-offset:3px}
+@media(max-width:650px){main{padding:16px 12px 90px}.panel,.card{border-radius:17px}.login-box{padding:24px}.agenda-day{min-height:68px}.kanban-board-shell{padding:8px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style></head><body>
 <div id="loginScreen" class="login-screen"><div class="login-box"><h1>Central de Implantações</h1><p>Acesse a demonstração do sistema para conhecer as telas e os recursos.</p><div class="login-warning">Protótipo: este acesso é apenas local e não protege dados. Não use senhas reais nem informações de clientes.</div><form id="loginForm"><label>Nome para demonstração</label><input id="loginName" placeholder="Ex.: Victor" required><label>E-mail (identificação visual)</label><input id="loginEmail" type="email" placeholder="voce@empresa.com" required><label class="remember-email"><input id="rememberEmail" type="checkbox"> Lembrar meu e-mail neste dispositivo</label><label>Perfil de demonstração</label><select id="loginRole"><option value="Suporte">Suporte</option><option value="Administrador">Administrador</option></select><button class="primary" style="width:100%;margin-top:18px">Entrar na demonstração</button></form></div></div><header><div><strong>Central de Implantações</strong><br><small>Gestão da equipe de suporte</small></div><div class="row"><span id="userLabel" class="tag">DEMONSTRAÇÃO</span><button class="secondary" onclick="logoutDemo()">Sair</button></div></header>
 <main>
