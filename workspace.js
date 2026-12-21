@@ -9,6 +9,27 @@ const pages=[
 ['equipe','Visão da equipe','users'],['treinamentos','Treinamentos','calendar'],['conhecimento','Base de conhecimento','book-open'],['solicitacoes','Solicitações internas','inbox'],['satisfacao','Satisfação do cliente','star'],['relatorios','Relatórios e indicadores','chart'],['modelos','Modelos de implantação','copy'],['busca','Busca global','search']
 ];
 const nav=$('nav');pages.forEach(([id,label])=>{const b=document.createElement('button');b.dataset.page=id;b.textContent=label;nav.appendChild(b)});
+/* Navegação lateral com pesquisa rápida: apenas camada de interface. */
+const navSearchWrap=document.createElement('div');
+navSearchWrap.className='nav-search-wrap';
+navSearchWrap.innerHTML='<label class="nav-search-label" for="navQuickSearch">Acesso rápido</label><input id="navQuickSearch" class="nav-search" type="search" placeholder="Pesquisar seção..." autocomplete="off" aria-label="Pesquisar módulos do menu">';
+nav.insertBefore(navSearchWrap,nav.firstChild);
+const navSearch=navSearchWrap.querySelector('input');
+const navEmpty=document.createElement('div');navEmpty.className='nav-empty';navEmpty.textContent='Nenhuma seção encontrada.';navEmpty.hidden=true;nav.appendChild(navEmpty);
+navSearch.addEventListener('input',()=>{
+ const q=navSearch.value.trim().toLocaleLowerCase('pt-BR');let visible=0;
+ nav.querySelectorAll('button[data-page]').forEach(btn=>{
+  const match=btn.textContent.toLocaleLowerCase('pt-BR').includes(q);
+  btn.hidden=!match;if(match)visible++;
+ });
+ navEmpty.hidden=visible!==0;
+});
+navSearch.addEventListener('keydown',e=>{
+ if(e.key!=='Enter')return;
+ const first=[...nav.querySelectorAll('button[data-page]')].find(btn=>!btn.hidden);
+ if(first){first.click();navSearch.blur()}
+});
+
 const main=document.querySelector('main');
 const style=document.createElement('style');style.textContent='.ws-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.ws-stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}.ws-stat strong{font-size:26px;display:block}.ws-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;align-items:end}.ws-form label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}.ws-form input,.ws-form select,.ws-form textarea{width:100%;min-width:0}.ws-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border-bottom:1px solid var(--line);flex-wrap:wrap}.ws-muted{color:var(--muted);font-size:13px}.ws-bar{height:9px;background:#e8edf5;border-radius:99px;overflow:hidden}.ws-bar span{display:block;height:100%;background:var(--blue)}.ws-actions{display:flex;gap:7px;flex-wrap:wrap}@media(max-width:600px){.ws-form{grid-template-columns:1fr}}';document.head.appendChild(style);
 const pagesHtml=pages.map(([id,label])=>'<section id="'+id+'" class="page hidden"><div class="panel"><div class="row"><h2>'+label+'</h2><span class="tag">Dados locais · demonstração</span></div><div id="'+id+'Content"></div></div></section>').join('');
