@@ -61,7 +61,7 @@
     user=r.data.session?.user||null;if(!user)return null;
     const p=await sb.from('profiles').select('*').eq('id',user.id).single();if(p.error)throw p.error;
     profile=p.data;if(profile.blocked){await sb.auth.signOut();user=null;return null}
-    await load();return {user,profile};
+    await load();subscribe();return {user,profile};
   }
   async function signOut(){const sb=getClient();await sync();await sb.auth.signOut();user=null;profile=null}
   function setProfile(p){profile=p;user={id:p.id,email:p.email}}
