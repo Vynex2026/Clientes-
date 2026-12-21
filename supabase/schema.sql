@@ -93,12 +93,22 @@ for each row execute function public.set_updated_at();
 create or replace function public.is_admin()
 returns boolean language sql stable security definer
 set search_path = public
-as $$
+as $
   select exists (
     select 1 from public.profiles
     where id = auth.uid() and role = 'Administrador' and blocked = false
   );
-$$;
+$;
+
+create or replace function public.is_active_user()
+returns boolean language sql stable security definer
+set search_path = public
+as $
+  select exists (
+    select 1 from public.profiles
+    where id = auth.uid() and blocked = false
+  );
+$;
 
 create or replace function public.handle_new_user()
 returns trigger language plpgsql security definer
@@ -132,14 +142,13 @@ alter table public.audit_logs enable row level security;
 drop policy if exists "profiles_select_authenticated" on public.profiles;
 create policy "profiles_select_authenticated" on public.profiles
 for select to authenticated using (
-  exists (select 1 from public.profiles me where me.id = auth.uid() and me.blocked = false)
+  public.is_active_user()
 );
 drop policy if exists "profiles_update_self_or_admin" on public.profiles;
 create policy "profiles_update_self_or_admin" on public.profiles
 for update to authenticated using (id = auth.uid() or public.is_admin())
 with check (
-  (id = auth.uid() and role = (select p.role from public.profiles p where p.id = auth.uid()))
-  or public.is_admin()
+  (id = auth.uid()) or public.is_admin()
 );
 drop policy if exists "profiles_insert_admin" on public.profiles;
 create policy "profiles_insert_admin" on public.profiles
@@ -148,7 +157,7 @@ for insert to authenticated with check (public.is_admin());
 -- Dados operacionais: qualquer membro ativo autenticado pode trabalhar nos mesmos registros.
 drop policy if exists "clients_select_active" on public.clients;
 create policy "clients_select_active" on public.clients for select to authenticated
-using (exists (select 1 from public.profiles p where p.id = auth.uid() and p.blocked = false));
+using (public.is_active_user());
 drop policy if exists "clients_insert_active" on public.clients;
 create policy "clients_insert_active" on public.clients for insert to authenticated
 with check (exists (select 1 from public.profiles p where p.id = auth.uid() and p.blocked = false));
