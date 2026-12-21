@@ -64,6 +64,18 @@
     await load();subscribe();return {user,profile};
   }
   async function signOut(){const sb=getClient();await sync();await sb.auth.signOut();user=null;profile=null}
+  async function createUser({name,email,password}){
+    if(profile?.role!=='Administrador'||profile?.blocked)throw new Error('Somente o administrador pode cadastrar usuários.');
+    const sb=getClient(),session=await sb.auth.getSession();
+    if(session.error)throw session.error;
+    const token=session.data.session?.access_token;
+    if(!token)throw new Error('Sua sessão expirou. Entre novamente.');
+    const response=await fetch(SUPABASE_URL+'/functions/v1/admin-create-user',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token,'apikey':SUPABASE_KEY},body:JSON.stringify({name,email,password})});
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(result.error||'Não foi possível cadastrar o usuário.');
+    await load();
+    return result.user;
+  }
   function setProfile(p){profile=p;user={id:p.id,email:p.email}}
   function subscribe(){
     const sb=getClient();
@@ -76,6 +88,6 @@
   }
   let refreshTimer=null;
   function refreshFromRealtime(){clearTimeout(refreshTimer);refreshTimer=setTimeout(async()=>{try{await load();window.dispatchEvent(new CustomEvent('ci:data-updated'));if(typeof window.refreshSharedData==='function')window.refreshSharedData()}catch(e){console.error('Atualização em tempo real falhou:',e)}},500)}
-  window.CIAuth={signIn,restore,signOut,get user(){return user},get profile(){return profile},setProfile};
+  window.CIAuth={signIn,restore,signOut,createUser,get user(){return user},get profile(){return profile},setProfile};
   window.CIData={load,sync};
 })();
