@@ -93,7 +93,7 @@ for each row execute function public.set_updated_at();
 create or replace function public.is_admin()
 returns boolean language sql stable security definer
 set search_path = public
-as $
+as $1
   select exists (
     select 1 from public.profiles
     where id = auth.uid() and role = 'Administrador' and blocked = false
@@ -103,7 +103,7 @@ $;
 create or replace function public.is_active_user()
 returns boolean language sql stable security definer
 set search_path = public
-as $
+as $1
   select exists (
     select 1 from public.profiles
     where id = auth.uid() and blocked = false
