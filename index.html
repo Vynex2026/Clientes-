@@ -358,6 +358,29 @@ button:focus-visible,a:focus-visible{outline:2px solid #67e8f9;outline-offset:3p
 #kanbanBoard .card-move-select{width:100%;margin-top:9px;padding:7px;border-radius:8px;background:#171725;color:#e4e4e7;border:1px solid rgba(255,255,255,.12);font-size:12px}
 @media(max-width:900px){#kanbanBoard.view-calendar{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.board-workspace-toolbar{position:relative;gap:7px}.board-view-switch{width:100%}.board-view-switch button{flex:1;padding:9px 7px} .board-workspace-toolbar input,.board-workspace-toolbar select{min-width:calc(50% - 5px)}#kanbanBoard.view-calendar{grid-template-columns:1fr}#kanbanBoard.view-list .kanban-card{align-items:flex-start;flex-wrap:wrap}}
+
+/* Kanban compacto: mais etapas visíveis e rolagem durante arraste */
+#kanban{width:100%;max-width:none}
+#kanban .kanban-topbar{margin-bottom:8px}
+#kanban .board-workspace-toolbar{margin:8px 0;padding:9px;gap:7px}
+#kanban .kanban-board-shell{padding:9px;min-height:0;height:calc(100vh - 285px);max-height:calc(100vh - 245px);overflow:hidden;background:linear-gradient(135deg,rgba(30,35,65,.7),rgba(5,20,30,.65))}
+#kanban #kanbanBoard.board{height:100%;min-height:0!important;max-height:none!important;gap:8px!important;padding:2px 3px 12px!important;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:rgba(165,180,252,.65) rgba(255,255,255,.06)}
+#kanban #kanbanBoard>.lane{flex:0 0 clamp(150px,15vw,190px)!important;width:clamp(150px,15vw,190px)!important;min-width:clamp(150px,15vw,190px)!important;max-width:clamp(150px,15vw,190px)!important;max-height:100%!important;min-height:130px!important;padding:7px!important;scroll-snap-align:start}
+#kanban #kanbanBoard .lane-head{padding:5px 3px 8px!important}
+#kanban #kanbanBoard .lane-head h3{font-size:12px!important;line-height:1.25}
+#kanban #kanbanBoard .kanban-card{padding:8px!important;margin-bottom:6px!important}
+#kanban #kanbanBoard .priority-bar{margin:-8px -8px 7px!important;height:4px!important}
+#kanban #kanbanBoard .card-field-label{font-size:8px!important}
+#kanban #kanbanBoard .card-client-name,#kanban #kanbanBoard .card-responsible-name{font-size:11px!important;line-height:1.25}
+#kanban #kanbanBoard .kanban-meta{font-size:10px!important;gap:6px;margin-top:6px}
+#kanban #kanbanBoard .card-due-date{font-size:10px!important}
+#kanban #kanbanBoard .lane-add{font-size:11px!important;padding:7px 5px}
+#kanban #kanbanBoard>.lane.drag-over{outline:2px solid #818cf8!important;outline-offset:-2px;background:rgba(99,102,241,.12)!important}
+#kanban #kanbanBoard .kanban-card.dragging{opacity:.4!important;transform:scale(.97)}
+@media(min-width:1500px){#kanban .kanban-board-shell{height:calc(100vh - 255px)}#kanban #kanbanBoard>.lane{flex-basis:clamp(175px,14vw,220px)!important;width:clamp(175px,14vw,220px)!important;min-width:clamp(175px,14vw,220px)!important;max-width:clamp(175px,14vw,220px)!important}}
+@media(max-width:900px){#kanban .kanban-board-shell{height:calc(100vh - 330px);min-height:360px}#kanban #kanbanBoard>.lane{flex-basis:190px!important;width:190px!important;min-width:190px!important;max-width:190px!important}}
+@media(max-width:600px){#kanban .kanban-board-shell{height:calc(100dvh - 370px);min-height:300px;padding:6px}#kanban #kanbanBoard>.lane{flex-basis:78vw!important;width:78vw!important;min-width:78vw!important;max-width:78vw!important}}
+
 </style></head><body>
 <div id="loginScreen" class="login-screen"><div class="login-box"><h1>Central de Implantações</h1><p>Acesse a demonstração do sistema para conhecer as telas e os recursos.</p><div class="login-warning">Protótipo: este acesso é apenas local e não protege dados. Não use senhas reais nem informações de clientes.</div><form id="loginForm"><label>Nome para demonstração</label><input id="loginName" placeholder="Ex.: Victor" required><label>E-mail (identificação visual)</label><input id="loginEmail" type="email" placeholder="voce@empresa.com" required><label class="remember-email"><input id="rememberEmail" type="checkbox"> Lembrar meu e-mail neste dispositivo</label><label>Perfil de demonstração</label><select id="loginRole"><option value="Suporte">Suporte</option><option value="Administrador">Administrador</option></select><button class="primary" style="width:100%;margin-top:18px">Entrar na demonstração</button></form></div></div><header><div><strong>Central de Implantações</strong><br><small>Gestão da equipe de suporte</small></div><div class="row"><span id="userLabel" class="tag">DEMONSTRAÇÃO</span><button class="secondary" onclick="logoutDemo()">Sair</button></div></header>
 <main>
